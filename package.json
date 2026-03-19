@@ -1,0 +1,20 @@
+{
+  "name": "mfe-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "shell",
+    "product-mfe",
+    "cart-mfe",
+    "checkout-mfe"
+  ],
+  "scripts": {
+    "start": "concurrently \"yarn workspace @shop/ui build:watch\" \"yarn workspace shell start\" \"yarn workspace product-mfe start\" \"yarn workspace cart-mfe start\" \"yarn workspace checkout-mfe start\"",
+    "build": "yarn workspaces run build",
+    "install:all": "yarn install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

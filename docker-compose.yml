@@ -1,0 +1,56 @@
+# docker-compose.yml
+# Runs all 4 MFE apps in containers.
+# Each app gets its own container and port.
+#
+# Usage:
+#   docker-compose up --build
+#   Open http://localhost:3000
+
+version: '3.9'
+
+services:
+  shell:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: shell
+        PORT: 3000
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - product-mfe
+      - cart-mfe
+      - checkout-mfe
+
+  product-mfe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: product-mfe
+        PORT: 3001
+    ports:
+      - "3001:3001"
+
+  cart-mfe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: cart-mfe
+        PORT: 3002
+    ports:
+      - "3002:3002"
+
+  checkout-mfe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: checkout-mfe
+        PORT: 3003
+    ports:
+      - "3003:3003"

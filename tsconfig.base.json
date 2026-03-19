@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shop/ui":     ["./packages/ui/src/index.tsx"],
+      "@shop/auth":   ["./packages/auth/src/index.tsx"],
+      "@shop/api":    ["./packages/api/src/index.ts"],
+      "@shop/events": ["./packages/events/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "**/dist"]
+}
